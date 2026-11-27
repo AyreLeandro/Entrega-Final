@@ -1,0 +1,25 @@
+{
+  "name": "entrega-final",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "node --watch index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AyreLeandro/Entrega-Final.git"
+  },
+  "author": "Ayre Matias",
+  "license": "MIT",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/AyreLeandro/Entrega-Final/issues"
+  },
+  "homepage": "https://github.com/AyreLeandro/Entrega-Final#readme",
+  "description": "",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0"
+  }
+}
