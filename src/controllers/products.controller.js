@@ -8,21 +8,20 @@ export const getProducts = async (req, res) => {
     res.json(filteredProducts)
 };
 
-export const getProductsById = async (req, res) => {
-    const productId = parseInt(req.params.id);
+export const getProductById = async (req, res) => {
+    try {
+        const productId = req.params.id;
 
-    if (isNaN(productId)) {
-        return res.status(400).json({ error: "ID de producto no valido." })
+        const product = await productModel.findById(productId);
+
+        if (!product) {
+            return res.status(404).json({ error: "Producto no encontrado." });
+        }
+
+        res.json(product);
+    } catch (error) {
+        res.status(500).json({ error: "Error al obtener el producto." });
     }
-
-    const product = await productModel.findById(productId);
-
-    if (!product) {
-        return res.status(404).json({ error: "Producto no encontrado." });
-    }
-
-    res.json(product);
-    return;
 };
 
 export const createProduct = async (req, res) => {
