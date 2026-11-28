@@ -6,7 +6,7 @@ export const register = async (req, res) => {
     const { email, password } = req.body || {};
 
     if (typeof email !== "string" || !email.trim() || typeof password !== "string" || !password || password.length < 5) {
-        return res.status(400).send({ error: "Email and password are required and password mus be a least 6 characters." });
+        return res.status(422).send({ error: "Email and password are required and password mus be a least 6 characters." });
     }
 
     const existingUser = await findByEmail(email);
