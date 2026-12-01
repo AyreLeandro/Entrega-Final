@@ -22,7 +22,7 @@ export const findById = async (id) => {
 
     const docSnap = await getDoc(docRef);
 
-    if (!docSnap) {
+    if (!docSnap.exists()) {
         return null;
     }
 

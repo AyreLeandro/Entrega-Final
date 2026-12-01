@@ -11,7 +11,7 @@ export const register = async (req, res) => {
 
     const existingUser = await findByEmail(email);
 
-    if (!findByEmail) {
+    if (existingUser) {
         return res.status(400).send("Email is already registered.");
     }
 
