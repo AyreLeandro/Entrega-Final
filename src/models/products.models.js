@@ -1,5 +1,3 @@
-import { readFile, writeFile } from "fs/promises";
-
 import { addDoc, collection, getDocs, getDoc, doc, updateDoc, deleteDoc } from "firebase/firestore";
 import { db } from "../config/firebase.js";
 
@@ -12,7 +10,7 @@ export const findAll = async (categoryId) => {
 
     if (!categoryId) {
         return products;
-    }
+    };
 
     return products.filter((p) => p.categoryId === parseInt(categoryId));
 };
@@ -24,7 +22,7 @@ export const findById = async (id) => {
 
     if (!docSnap.exists()) {
         return null;
-    }
+    };
 
     return { id: docSnap.id, ...docSnap.data() };
 };
@@ -59,7 +57,7 @@ export const update = async (id, { name, price, categoryId }) => {
 
     if (!docSnap.exists()) {
         return null;
-    }
+    };
 
     await updateDoc(docRef, { name, price, categoryId });
 

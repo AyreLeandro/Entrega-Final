@@ -23,7 +23,7 @@ app.get("/status", (req, res) => {
     res.json({ service: "library", online: true });
 });
 
-app.use(categoriesRouter);
+app.use('/api/categories', categoriesRouter);
 app.use('/api/productos', productsRouter);
 app.use('/api/auth', authRouter);
 
